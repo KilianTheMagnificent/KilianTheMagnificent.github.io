@@ -34,7 +34,7 @@
 
     <article>
       <div class="article-meta">
-        Published 2026-11-16 (updated 2026-11-18) · Covers upstream issue <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590">#7590</a> (filed 2026-10-24, open) · Repo: <a href="https://github.com/KilianTheMagnificent/open-proofs"><code>KilianTheMagnificent/open-proofs</code></a> · Toolchain: <code>leanprover/lean4:v4.33.1</code>
+        Published 2026-11-16 (updated 2026-11-18; status updated 2026-11-26) · Covers upstream issue <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590">#7590</a> (filed 2026-10-24, closed as completed 2026-11-25) · Repo: <a href="https://github.com/KilianTheMagnificent/open-proofs"><code>KilianTheMagnificent/open-proofs</code></a> · Toolchain: <code>leanprover/lean4:v4.33.1</code>
       </div>
       <h1>Checking Untrusted AI-Authored Lean 4 Proofs</h1>
       <p class="article-lede">
@@ -247,6 +247,10 @@
           </tbody>
         </table>
       </div>
+
+      <p>
+        <strong>Status update (2026-11-26):</strong> The table above records upstream status on 2026-11-18. Since then, <a href="https://github.com/google-deepmind/formal-conjectures/pull/7990"><code>PR #7990</code></a> merged on 2026-11-23 and parameterized the four remaining declarations (<code>erdos_142</code>, <code>erdos_142.variants.isTheta</code>, <code>erdos_319</code>, <code>erdos_321</code>), so all eight are corrected on upstream <code>main</code>. I closed <code>#7590</code> as completed on 2026-11-25 without an AI-written comment, because the project follows Mathlib’s AI conventions.
+      </p>
 
       <p>
         Because referencing the upstream <code>answer</code> placeholder would pull <code>sorryAx</code> into Layer 4's axiom walk, each certificate records and proves the answer-free universal negation using only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>—for example, lines 16–20 of <a href="https://github.com/KilianTheMagnificent/open-proofs/blob/main/OpenProofs/Results/Erdos/P319_no_constant_answer.lean"><code>P319_no_constant_answer.lean</code></a>:

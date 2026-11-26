@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Andre Romero-Carey — Notes</title>
-  <subtitle>Technical notes on verifying AI-assisted software without reading code, multi-agent coordination with CI oracles, input validation, and machine-checked Lean 4 verification.</subtitle>
+  <subtitle>Technical notes on verifying AI-assisted software without reading code, AI contribution policies across open source, multi-agent coordination with CI oracles, input validation, and machine-checked Lean 4 verification.</subtitle>
   <id>https://kilianthemagnificent.github.io/</id>
   <link href="https://kilianthemagnificent.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kilianthemagnificent.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-11-18T22:00:00Z</updated>
+  <updated>2026-11-26T02:00:00Z</updated>
   <author>
     <name>Andre Romero-Carey</name>
     <uri>https://github.com/KilianTheMagnificent</uri>
   </author>
+
+  <entry>
+    <title>What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies</title>
+    <id>https://kilianthemagnificent.github.io/notes/auditing-ai-contribution-policies-across-354-repositories.html</id>
+    <link href="https://kilianthemagnificent.github.io/notes/auditing-ai-contribution-policies-across-354-repositories.html" rel="alternate" type="text/html"/>
+    <published>2026-11-26T02:00:00Z</published>
+    <updated>2026-11-26T02:00:00Z</updated>
+    <summary>What a one-day audit of 354 open-source repositories found about AI contribution policies: hard bans, hidden HTML and display:none traps, vouch gates, human-prose Draft-Only rules, and AI-welcoming projects; where a regex policy scanner raised false alarms and missed real rules; why five recorded NO_POST decisions count as results; and live outcomes of earlier posts.</summary>
+  </entry>
 
   <entry>
     <title>Coordinating Coding Agents and Catching Real Bugs with CI Oracles</title>
@@ -25,7 +34,7 @@
     <id>https://kilianthemagnificent.github.io/notes/verifying-ai-contributions-without-reading-code.html</id>
     <link href="https://kilianthemagnificent.github.io/notes/verifying-ai-contributions-without-reading-code.html" rel="alternate" type="text/html"/>
     <published>2026-11-18T18:20:00Z</published>
-    <updated>2026-11-18T18:20:00Z</updated>
+    <updated>2026-11-26T02:00:00Z</updated>
     <summary>How a non-coder verifies AI-assisted open-source work with independent oracles across three verified case studies: modelcontextprotocol/inspector#2980 (merged in PR #3016), google-deepmind/formal-conjectures#7590 (backed by open-proofs), and the four-invoice behavioral walkthrough in inbox-guard v0.1.0.</summary>
   </entry>
 
@@ -34,7 +43,7 @@
     <id>https://kilianthemagnificent.github.io/notes/lean4-verifier-adversarial-suite.html</id>
     <link href="https://kilianthemagnificent.github.io/notes/lean4-verifier-adversarial-suite.html" rel="alternate" type="text/html"/>
     <published>2026-11-16T17:00:00Z</published>
-    <updated>2026-11-18T17:47:00Z</updated>
+    <updated>2026-11-26T02:00:00Z</updated>
     <summary>Why lake build plus a sorry grep fails when unattended coding agents write Lean 4 proofs. Walks through the 5-layer proof checker in open-proofs, its 48 self-test checks (41 negative tamper/bypass checks plus 7 positive controls), scope limits, and the negation proofs behind google-deepmind/formal-conjectures#7590.</summary>
   </entry>
 

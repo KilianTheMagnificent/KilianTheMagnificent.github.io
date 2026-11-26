@@ -34,7 +34,7 @@
 
     <article>
       <div class="article-meta">
-        Published 2026-11-18 · Case studies: <a href="https://github.com/modelcontextprotocol/inspector/issues/2980"><code>inspector#2980</code></a> (<a href="https://github.com/modelcontextprotocol/inspector/pull/3016"><code>PR #3016</code></a>), <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>formal-conjectures#7590</code></a>, <a href="https://github.com/KilianTheMagnificent/inbox-guard/releases/tag/v0.1.0"><code>inbox-guard v0.1.0</code></a>
+        Published 2026-11-18 (status updated 2026-11-26) · Case studies: <a href="https://github.com/modelcontextprotocol/inspector/issues/2980"><code>inspector#2980</code></a> (<a href="https://github.com/modelcontextprotocol/inspector/pull/3016"><code>PR #3016</code></a>), <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>formal-conjectures#7590</code></a>, <a href="https://github.com/KilianTheMagnificent/inbox-guard/releases/tag/v0.1.0"><code>inbox-guard v0.1.0</code></a>
       </div>
       <h1>Verifying AI-Assisted Contributions Without Reading Code</h1>
       <p class="article-lede">
@@ -126,7 +126,10 @@ ok   lint/statement_clean
 # Static pin check + 3 lakefile tamper assertions + lint_layer on all 142 claims + ledger check:
 OK: pins valid, 3/3 lakefile tamper checks pass, 142/142 claims pass lint &amp; ledger PASS check (trusted_base=10a78286602f).</code></pre>
       <p>
-        I filed <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>#7590</code></a> on 2026-10-24 linking all eight Lean proof files, explicitly stating that Claude Code found the instances and wrote the proofs and that no human reviewed them line by line, and marking the issue up for grabs rather than submitting an unreviewed PR. Separate upstream PRs (<code>#7946</code> and <code>#8015</code>) later fixed four of the eight declarations independently. On 2026-11-18, after re-checking all eight declarations against upstream <code>b576d52</code> with Codex, I posted a short <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590#issuecomment-6981638137">status follow-up</a> listing the four still-open statements (also tracked in <code>#7977</code> and open <a href="https://github.com/google-deepmind/formal-conjectures/pull/7990"><code>PR #7990</code></a>).
+        I filed <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>#7590</code></a> on 2026-10-24 linking all eight Lean proof files, explicitly stating that Claude Code found the instances and wrote the proofs and that no human reviewed them line by line, and marking the issue up for grabs rather than submitting an unreviewed PR. Separate upstream PRs (<code>#7946</code> and <code>#8015</code>) later fixed four of the eight declarations independently. On 2026-11-18, after re-checking all eight declarations against upstream <code>b576d52</code> with Codex, I posted a short <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590#issuecomment-6981638137">status follow-up</a> listing the four still-open statements (also tracked in <code>#7977</code> and, at the time, open <a href="https://github.com/google-deepmind/formal-conjectures/pull/7990"><code>PR #7990</code></a>).
+      </p>
+      <p>
+        <strong>Status update (2026-11-26):</strong> <code>PR #7990</code> merged on 2026-11-23 and fixed the remaining four declarations, so all eight are now corrected on upstream <code>main</code>. I closed <code>#7590</code> as completed on 2026-11-25.
       </p>
 
       <h2 id="case-inbox-guard">4. Case 3 — Four-Invoice Behavioral Walkthrough (<code>inbox-guard v0.1.0</code>)</h2>
@@ -217,7 +220,7 @@ inbox-guard error: Output already exists. Choose a new filename.
               <td>Lean 4 kernel + 5-layer checker (<code>opcheck</code>, <code>leanchecker</code>, 48 self-tests)</td>
               <td>Answer-free negations accepted under standard axioms</td>
               <td>Pinned upstream untouched; all 142 claims share one <code>TRUSTED_BASE</code> hash</td>
-              <td>4 of 8 fixed independently (<code>#7946</code>, <code>#8015</code>); 4 tracked in <code>#7590</code> / <code>#7990</code></td>
+              <td>All 8 fixed upstream by other contributors (<code>#7946</code>, <code>#8015</code>, <code>#7990</code>); <code>#7590</code> closed as completed 2026-11-25</td>
             </tr>
             <tr>
               <td><a href="https://github.com/KilianTheMagnificent/inbox-guard/releases/tag/v0.1.0"><code>inbox-guard v0.1.0</code></a></td>

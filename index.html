@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andre Romero-Carey — Notes</title>
-  <meta name="description" content="Technical notes by Andre Romero-Carey on verifying AI-assisted work without reading code, multi-agent coordination with CI oracles, input validation, and machine-checked Lean 4 verification.">
+  <meta name="description" content="Technical notes by Andre Romero-Carey on verifying AI-assisted work without reading code, AI contribution policies across open source, multi-agent coordination with CI oracles, input validation, and machine-checked Lean 4 verification.">
   <meta name="author" content="Andre Romero-Carey">
   <meta property="og:title" content="Andre Romero-Carey — Notes">
-  <meta property="og:description" content="Technical notes by Andre Romero-Carey on verifying AI-assisted work without reading code, multi-agent coordination with CI oracles, input validation, and machine-checked Lean 4 verification.">
+  <meta property="og:description" content="Technical notes by Andre Romero-Carey on verifying AI-assisted work without reading code, AI contribution policies across open source, multi-agent coordination with CI oracles, input validation, and machine-checked Lean 4 verification.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kilianthemagnificent.github.io/">
   <meta property="og:image" content="https://kilianthemagnificent.github.io/og-card.png">
@@ -73,6 +73,14 @@
       <h2 id="notes">Notes</h2>
       <ul class="note-list">
         <li class="note-card">
+          <div class="note-card-meta">2026-11-26</div>
+          <h3><a href="notes/auditing-ai-contribution-policies-across-354-repositories.html">What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies</a></h3>
+          <p>
+            Five kinds of AI contribution policy found in a one-day audit of 354 repositories: hard bans, hidden HTML and <code>display: none</code> traps, vouch gates, human-prose (Draft-Only) rules, and explicitly AI-welcoming projects. Shows where the regex scanner in <code>agent-verification-playbook</code> raised false alarms (“No AI slop”, a hidden formatting tip) and missed real rules (“human-written English” in a template, a policy that lives on Mathlib’s site), why five recorded <code>NO_POST</code> decisions count as results, and live outcomes of earlier posts.
+          </p>
+        </li>
+
+        <li class="note-card">
           <div class="note-card-meta">2026-11-18</div>
           <h3><a href="notes/coordinating-coding-agents-with-ci-oracles.html">Coordinating Coding Agents and Catching Real Bugs with CI Oracles</a></h3>
           <p>
@@ -81,7 +89,7 @@
         </li>
 
         <li class="note-card">
-          <div class="note-card-meta">2026-11-18</div>
+          <div class="note-card-meta">2026-11-18 (status updated 2026-11-26)</div>
           <h3><a href="notes/verifying-ai-contributions-without-reading-code.html">Verifying AI-Assisted Contributions Without Reading Code</a></h3>
           <p>
             How a non-coder verifies AI-assisted open-source work with independent oracles instead of trusting assistant summaries. Walks through three verified case studies with real commands and outputs: reproducible config/tool-list checks in <code>modelcontextprotocol/inspector#2980</code> (merged in <code>PR #3016</code>), kernel-checked Lean 4 negation proofs in <code>google-deepmind/formal-conjectures#7590</code> (backed by <code>open-proofs</code>), and the four-invoice behavioral walkthrough in <code>inbox-guard v0.1.0</code>.
@@ -89,7 +97,7 @@
         </li>
 
         <li class="note-card">
-          <div class="note-card-meta">2026-11-16 (updated 2026-11-18; covers #7590 filed 2026-10-24)</div>
+          <div class="note-card-meta">2026-11-16 (updated 2026-11-18, status 2026-11-26; covers #7590 filed 2026-10-24)</div>
           <h3><a href="notes/lean4-verifier-adversarial-suite.html">Checking Untrusted AI-Authored Lean 4 Proofs</a></h3>
           <p>
             Why <code>lake build</code> plus a <code>sorry</code> grep fails when unattended coding agents write Lean proofs. Walks through <code>open-proofs</code> (where proofs and tooling were built with Claude Code and Codex and verified by a 5-layer checker: <code>integrity</code>, <code>lint</code>, clean <code>build</code>, <code>opcheck</code>, <code>leanchecker</code>), the 48 self-test checks in <code>tests/run_adversarial.py</code> (41 negative tamper/bypass checks plus 7 positive controls), checker scope limits, and the negation proofs behind <code>google-deepmind/formal-conjectures#7590</code>.
@@ -107,7 +115,7 @@
 
       <h2 id="upstream">Upstream contributions</h2>
       <p>
-        Verified issue reproductions, empirical audits, and bug reports filed with explicit AI disclosure and reproducible commands:
+        Verified issue reproductions, empirical audits, and bug reports filed with explicit AI disclosure and reproducible commands. Statuses checked live on 2026-11-26; most fixes were written by maintainers and other contributors.
       </p>
       <ul>
         <li>
@@ -115,32 +123,36 @@
           Tested <code>test-servers/configs/demo.json</code> over stdio against the 2.15.0 fixture and proposed it as the runnable stdio config example; maintainer <code>cliffhall</code> shipped the example and tool-list check in merged <code>PR #3016</code>.
         </li>
         <li>
+          <a href="https://github.com/modelcontextprotocol/inspector/issues/3021"><code>modelcontextprotocol/inspector#3021</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/modelcontextprotocol/inspector/pull/3034"><code>PR #3034</code></a> (filed 2026-11-18; fixed 2026-11-24) —
+          Reported a deterministic bug where exporting <code>MCP_CATALOG_PATH</code> broke <code>--config</code> across all four inspector clients (<code>--cli</code>, <code>mcpdo</code>, <code>--web</code>, <code>--tui</code>), independently confirmed on Windows PowerShell and Linux x86_64; maintainer <code>cliffhall</code> merged the fix into <code>v2/main</code>.
+        </li>
+        <li>
+          <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>google-deepmind/formal-conjectures#7590</code></a> → <strong>all 8 fixed, closed as completed</strong> (filed 2026-10-24; follow-up 2026-11-18; closed 2026-11-25) —
+          Kernel-checked Lean 4 negation proofs (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only) showing 8 Erdős value-question declarations omitted a quantified parameter; other contributors parameterized all eight in <code>#7946</code>, <code>#8015</code>, and <a href="https://github.com/google-deepmind/formal-conjectures/pull/7990"><code>PR #7990</code></a> (merged 2026-11-23).
+        </li>
+        <li>
+          <a href="https://github.com/ActivityWatch/activitywatch/issues/1537"><code>ActivityWatch/activitywatch#1537</code></a> → <strong>fix PR merged</strong> (<a href="https://github.com/ActivityWatch/aw-webui/pull/1294"><code>aw-webui#1294</code></a>, 2026-11-22) —
+          Verified <code>#/settings/categorization</code> end-to-end on <code>v0.14.3</code>, confirming <code>aw-server</code> returned actionable read-only JSON while <code>CategorizationSettings.vue</code> dropped <code>e.response.data.message</code> into an opaque HTTP 500 alert; contributor <code>TimeToBuildBob</code> opened the web UI fix minutes later and it was merged. The parent issue stays open pending the reporter’s Windows details.
+        </li>
+        <li>
+          <a href="https://github.com/modelcontextprotocol/registry/issues/1862"><code>modelcontextprotocol/registry#1862</code></a> → <strong>closed as completed</strong> (2026-11-24; maintainer thanked the breakdown) —
+          Live 50-entry stratified npm/PyPI package audit uncovering unpublished npm HTTP 200 tombstones in <code>probeNPMPackage</code> and PyPI PEP 440 normalization false positives; maintainer <code>rdimitrov</code> closed the issue after merging <a href="https://github.com/modelcontextprotocol/registry/pull/1895"><code>#1895</code></a>, <a href="https://github.com/modelcontextprotocol/registry/pull/1902"><code>#1902</code></a>, and <a href="https://github.com/modelcontextprotocol/registry/pull/1910"><code>#1910</code></a>. Contributor <code>lanbass869-cell</code>’s tombstone fix <a href="https://github.com/modelcontextprotocol/registry/pull/1868"><code>PR #1868</code></a> is still open.
+        </li>
+        <li>
           <a href="https://github.com/ActivityWatch/activitywatch/issues/1540"><code>ActivityWatch/activitywatch#1540</code></a> — <strong>closed as completed</strong> (2026-11-19) —
           Verified the published <code>v0.14.3</code> Tauri DMG natively on macOS arm64 in an isolated <code>HOME</code>, confirming stale LaunchAgent refresh, failed legacy migration retention/retry, and second-instance exit before the reporter confirmed the autostart fix and closed the issue.
         </li>
         <li>
-          <a href="https://github.com/ActivityWatch/activitywatch/issues/1537"><code>ActivityWatch/activitywatch#1537</code></a> → <strong>fix PR opened</strong> (<a href="https://github.com/ActivityWatch/aw-webui/pull/1294"><code>aw-webui#1294</code></a>, 2026-11-19) —
-          Verified <code>#/settings/categorization</code> end-to-end on <code>v0.14.3</code>, confirming <code>aw-server</code> returned actionable read-only JSON while <code>CategorizationSettings.vue</code> dropped <code>e.response.data.message</code> into an opaque HTTP 500 alert; contributor <code>TimeToBuildBob</code> opened the web UI fix PR.
+          <a href="https://github.com/pydantic/pydantic-ai/issues/13937"><code>pydantic/pydantic-ai#13937</code></a> → <strong>closed as completed</strong> (2026-11-23, with <a href="https://github.com/pydantic/pydantic-ai/pull/14198"><code>PR #14198</code></a>) —
+          Minimal offline <code>FunctionModel</code> plus local HTTP server reproduction of all four malformed-HTML <code>ValueError</code> crashes in <code>web_fetch</code>, with a control case.
         </li>
         <li>
-          <a href="https://github.com/google/adk-python/issues/8247"><code>google/adk-python#8247</code></a> → <strong>assigned &amp; fix PR opened</strong> (<a href="https://github.com/google/adk-python/pull/8249"><code>PR #8249</code></a>, 2026-11-19) —
-          Reproduced a Pydantic <code>extra_forbidden</code> failure in the Redis integration Quick Start snippet (<code>Agent(instructions=...)</code> instead of <code>instruction=</code>) via <code>adk-verify-snippets</code>; assigned to maintainer <code>sanketpatil06</code> with fix <code>PR #8249</code> opened.
+          <a href="https://github.com/google/adk-python/issues/8247"><code>google/adk-python#8247</code></a> → <strong>confirmed &amp; assigned; fix PR open</strong> (<a href="https://github.com/google/adk-python/pull/8249"><code>PR #8249</code></a>) —
+          Reproduced a Pydantic <code>extra_forbidden</code> failure in the Redis integration Quick Start snippet (<code>Agent(instructions=...)</code> instead of <code>instruction=</code>); maintainer <code>sanketpatil06</code> confirmed it on 2026-11-23, and fix <code>PR #8249</code> is still open.
         </li>
         <li>
-          <a href="https://github.com/modelcontextprotocol/registry/issues/1862"><code>modelcontextprotocol/registry#1862</code></a> → <strong>fix PR opened</strong> (<a href="https://github.com/modelcontextprotocol/registry/pull/1868"><code>PR #1868</code></a>, 2026-11-19) —
-          Live 50-entry stratified npm/PyPI package audit uncovering unpublished npm HTTP 200 tombstones in <code>probeNPMPackage</code> and PyPI PEP 440 normalization false positives; contributor <code>lanbass869-cell</code> opened <code>PR #1868</code> fixing the tombstone bug and re-bucketing 68 rows.
-        </li>
-        <li>
-          <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>google-deepmind/formal-conjectures#7590</code></a> → <strong>4 fixed, 4 in approved <a href="https://github.com/google-deepmind/formal-conjectures/pull/7990"><code>PR #7990</code></a></strong> (2026-10-24; follow-up 2026-11-18) —
-          Kernel-checked Lean 4 negation proofs (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only) showing 8 Erdős value-question declarations omitted a quantified parameter; 4 were parameterized in <code>#7946</code>/<code>#8015</code> and the remaining 4 are fixed in approved <code>PR #7990</code>.
-        </li>
-        <li>
-          <a href="https://github.com/openai/openai-agents-python/issues/6036"><code>openai/openai-agents-python#6036</code></a> (2026-11-18; <strong>confirmed on fix branch</strong>) —
-          Offline <code>ScriptedRealtimeModel</code> verification covering <code>debounce_text_length=1</code>, duplicate-check overshoot, audio retirement ordering, and superseded <code>response_id</code> leaks; reporter <code>MagicBeards</code> confirmed and mapped all three findings onto fix branch <code>f24ea36d</code>.
-        </li>
-        <li>
-          <a href="https://github.com/modelcontextprotocol/inspector/issues/3021"><code>modelcontextprotocol/inspector#3021</code></a> (2026-11-18; <strong>reproduced across macOS, Windows &amp; Linux</strong>) —
-          Reported deterministic bug where exporting <code>MCP_CATALOG_PATH</code> breaks <code>--config</code> across all four inspector clients (<code>--cli</code>, <code>mcpdo</code>, <code>--web</code>, <code>--tui</code>), independently confirmed on Windows PowerShell and Linux x86_64.
+          <a href="https://github.com/openai/openai-agents-python/issues/6036"><code>openai/openai-agents-python#6036</code></a> (2026-11-18; <strong>open, confirmed on fix branch</strong>) —
+          Offline <code>ScriptedRealtimeModel</code> verification covering <code>debounce_text_length=1</code>, duplicate-check overshoot, audio retirement ordering, and superseded <code>response_id</code> leaks; contributor <code>MagicBeards</code> confirmed and mapped all three findings onto fix branch <code>f24ea36d</code>.
         </li>
       </ul>
 

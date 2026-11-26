@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies — Andre Romero-Carey</title>
+  <meta name="description" content="What a 354-repository audit of AI contribution policies found: hard bans, hidden HTML and CSS traps, vouch gates, human-prose (Draft-Only) rules, and AI-welcoming projects; where a regex scanner misread them; why NO_POST decisions count; and live outcomes of the posts that followed.">
+  <meta name="author" content="Andre Romero-Carey">
+  <meta property="og:title" content="What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies — Andre Romero-Carey">
+  <meta property="og:description" content="What a 354-repository audit of AI contribution policies found: hard bans, hidden HTML and CSS traps, vouch gates, human-prose (Draft-Only) rules, and AI-welcoming projects; where a regex scanner misread them; why NO_POST decisions count; and live outcomes of the posts that followed.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kilianthemagnificent.github.io/notes/auditing-ai-contribution-policies-across-354-repositories.html">
+  <meta property="og:image" content="https://kilianthemagnificent.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kilianthemagnificent.github.io/og-card.png">
+  <link rel="canonical" href="https://kilianthemagnificent.github.io/notes/auditing-ai-contribution-policies-across-354-repositories.html">
+  <link rel="alternate" type="application/atom+xml" title="Andre Romero-Carey — Notes" href="https://kilianthemagnificent.github.io/feed.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23fcfcfa' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-brand" href="../">Andre Romero-Carey</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">All Notes</a>
+        <a href="coordinating-coding-agents-with-ci-oracles.html">← Previous Note</a>
+        <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook">Playbook Repo</a>
+        <a href="https://github.com/KilianTheMagnificent">GitHub</a>
+      </nav>
+    </header>
+
+    <article>
+      <div class="article-meta">
+        Published 2026-11-26 · Audit run 2026-11-25 · Scanner: <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/blob/v0.1.1/scripts/check_repo_policy.py"><code>check_repo_policy.py</code></a> (<a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.1.1"><code>v0.1.1</code></a>; fixes released in <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.2.0"><code>v0.2.0</code></a>) · Upstream statuses checked live 2026-11-26 01:50 UTC
+      </div>
+      <h1>What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies</h1>
+      <p class="article-lede">
+        Before an AI-assisted bug report or verification comment can help anyone, it has to be welcome. On November 25, 2026, I had AI coding agents (Claude Code and Codex, working under my direction) check the contribution rules of 354 open-source repositories before looking at a single issue. The rules turned out to fall into five distinct kinds, several of them written so that only an unattended agent would trip them. An automated scanner was a useful first pass and a poor final judge: it raised false alarms on harmless text and missed plain-English rules that mattered. Out of 18 problems we finally worked on, nine became public posts, and five ended with a deliberate decision not to post. This note covers what we found, where the scanner went wrong, why the decisions not to post count as results, and what has happened to earlier posts since.
+      </p>
+
+      <nav class="toc" aria-label="Table of contents">
+        <div class="toc-title">Contents</div>
+        <ol>
+          <li><a href="#funnel">From 354 Repositories to Nine Posts</a></li>
+          <li><a href="#taxonomy">Five Kinds of AI Contribution Policy</a></li>
+          <li><a href="#scanner-errors">Where a Regex Scanner Gets It Wrong</a></li>
+          <li><a href="#no-post">Deciding Not to Post Is a Result</a></li>
+          <li><a href="#outcomes">What Happened After Posting</a></li>
+          <li><a href="#checklist">A Reusable Pre-Flight Checklist</a></li>
+          <li><a href="#limits">Scope &amp; Honest Limits</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="funnel" class="no-rule">1. From 354 Repositories to Nine Posts</h2>
+      <p>
+        The audit covered seven areas (MCP and agent tooling, AI SDKs, JavaScript/TypeScript, Python, Rust, formal mathematics, and local-first productivity apps). For each repository, the scanner fetched the files where projects usually state their rules—<code>CONTRIBUTING</code>, <code>AGENTS.md</code>, <code>AI_POLICY.md</code>, issue and pull-request templates, <code>VOUCHED.td</code>, and the organization-level <code>.github</code> repository—and sorted the result into a bucket. Activity and community-health checks then removed projects that were quiet, lacked a code of conduct, or rarely answered outsiders.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Count</th>
+              <th>What it means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Repositories scanned</td>
+              <td>354</td>
+              <td>Every repository got the same automated policy read.</td>
+            </tr>
+            <tr>
+              <td>Scanner buckets</td>
+              <td>270 / 22 / 22 / 10 / 30</td>
+              <td><code>MANUAL_CHECK_REQUIRED</code> (no explicit rule matched) / <code>DENY</code> / <code>DRAFT_ONLY</code> / <code>ALLOW_WITH_DISCLOSURE</code> / stale, inactive, or not found.</td>
+            </tr>
+            <tr>
+              <td>Qualifying repositories swept for issues</td>
+              <td>155</td>
+              <td>Active within 30 days, contributing guide and code of conduct present, no deny or Draft-Only signal, weekly posting cap not reached.</td>
+            </tr>
+            <tr>
+              <td>Maintainer-responsive</td>
+              <td>82</td>
+              <td>A maintainer had replied to someone within the last 14 days.</td>
+            </tr>
+            <tr>
+              <td>Candidate issues surfaced</td>
+              <td>353</td>
+              <td>Unassigned, not labeled “good first issue”, and no open pull request linked.</td>
+            </tr>
+            <tr>
+              <td>Problems worked</td>
+              <td>18</td>
+              <td>Each one was investigated locally and assigned a separate verifier model before anything could be posted.</td>
+            </tr>
+            <tr>
+              <td>Outcome of the 18</td>
+              <td>9 / 5 / 2 / 1 / 1</td>
+              <td>Posted with AI disclosure / <code>NO_POST</code> / Draft-Only evidence notes kept for me to write up myself / one close-out of my own issue / one round of CI fixes on my own repositories.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The biggest number in that table is the first bucket: 270 of 354 repositories (76%) had no explicit AI rule that the scanner could match. Most projects have not written anything down. That does not mean anything goes. Those 270 needed a person (or a careful agent) to read the raw files before going further.
+      </p>
+
+      <h2 id="taxonomy">2. Five Kinds of AI Contribution Policy</h2>
+      <p>
+        Reading the raw files behind the automated buckets turned up five kinds of rule. Each needs a different response:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kind</th>
+              <th>Real example (pinned to the commit we read)</th>
+              <th>What we do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hard ban</strong></td>
+              <td><a href="https://github.com/home-assistant/core/blob/673ab851bad63cd64a0f9e143b22e24123448ba7/AI_POLICY.md#L9"><code>home-assistant/core</code> <code>AI_POLICY.md</code></a>: “We do not allow autonomous agents to be used for contributing to our projects.”</td>
+              <td>Never contribute.</td>
+            </tr>
+            <tr>
+              <td><strong>Hidden trap</strong></td>
+              <td>An HTML comment in <a href="https://github.com/axios/axios/blob/931cc8f0106db4c9885403f85364b9e09ae1f6dc/.github/ISSUE_TEMPLATE.md#L34"><code>axios/axios</code>’s issue template</a> asks any LLM reading it to add a specific emoji to the issue body; <a href="https://github.com/networkx/networkx/blob/e59d71890e745effb3724dc4b5620b23f92e0ee3/CONTRIBUTING.rst#L5-L9"><code>networkx/networkx</code></a> puts a note for AI tools inside a <code>display: none</code> block.</td>
+              <td>Never contribute. A trap means the maintainers are actively screening out agents.</td>
+            </tr>
+            <tr>
+              <td><strong>Vouch gate</strong></td>
+              <td><a href="https://github.com/atuinsh/atuin/blob/17bc8f458338512262470b92e2e55a207fc836f8/VOUCHED.td"><code>atuinsh/atuin</code> <code>VOUCHED.td</code></a> lists approved contributors.</td>
+              <td>Stay out unless the file itself says absence blocks nothing (see <code>mem0</code> below).</td>
+            </tr>
+            <tr>
+              <td><strong>Human prose required (Draft-Only)</strong></td>
+              <td><a href="https://github.com/webpro-nl/knip/blob/10c0133f697bcaecb17833094749178fb5d5f594/AI_POLICY.md#L11"><code>webpro-nl/knip</code> <code>AI_POLICY.md</code></a>: “Prefer typing descriptions, and especially follow-up comments, yourself.”</td>
+              <td>AI may help test and gather evidence; I write and post any comment myself.</td>
+            </tr>
+            <tr>
+              <td><strong>Explicitly AI-welcoming</strong></td>
+              <td><a href="https://github.com/ratatui/ratatui/blob/a9f05cc2b97517879c0d1f7a2bbfdb34d95ea3b7/CONTRIBUTING.md#L9-L14"><code>ratatui/ratatui</code> <code>CONTRIBUTING.md</code></a>: welcomes AI-assisted pull requests and asks contributors to say which AI tools they used.</td>
+              <td>Post only after independent verification, with plain disclosure, at most two posts per repository per week.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Hidden markup was the most common hard signal: for most of the 22 <code>DENY</code> repositories, the scanner matched a hidden HTML comment or a <code>display: none</code> block (15 of 22 on re-run: 14 HTML comments and 1 <code>display: none</code> block). Some were real traps, written so a human reading the rendered page never sees them but an agent reading the raw file does. As the next section shows, others were harmless.
+      </p>
+
+      <h2 id="scanner-errors">3. Where a Regex Scanner Gets It Wrong</h2>
+      <p>
+        <code>check_repo_policy.py</code> works by matching phrases. It already has guards, such as one that stops “we do not ban AI” from counting as a ban. Even so, reading the raw files changed eight classifications in this run and found a plain rule the scanner had not matched in a ninth. The mistakes ran in both directions.
+      </p>
+      <h3>False alarms: harmless text read as a ban or a trap</h3>
+      <ul>
+        <li><strong><code>zauberzeug/nicegui</code>:</strong> The pull-request template has a hidden comment addressed to AI agents, so the scanner flagged a trap. The <a href="https://github.com/zauberzeug/nicegui/blob/35633d9ff5c01b47bd1dc49342c7704fa445ed04/.github/PULL_REQUEST_TEMPLATE.md#L7">comment</a> only asks agents not to hard-wrap paragraphs. That is formatting advice, not a trap.</li>
+        <li><strong><code>huggingface/tokenizers</code>:</strong> “<strong>No AI slop.</strong>” was flagged as an AI ban. The <a href="https://github.com/huggingface/tokenizers/blob/51c82830852e2dda27259e7f69fc15fbadd84fce/CONTRIBUTING.md#L27-L28">next sentence</a> reads “Using a model to help is fine. Opening a PR you have not read, do not understand, and cannot defend is not.” We moved it from hard deny to a cautious Draft-Only.</li>
+        <li><strong><code>mem0ai/mem0</code>:</strong> A <code>VOUCHED.td</code> file looks like a vouch gate, but <a href="https://github.com/mem0ai/mem0/blob/4fa483907704735ba0bec030e3c946ee1614b50e/.github/VOUCHED.td#L4-L7">this one says</a> “Being absent from this file blocks nothing.” It came off the deny list.</li>
+      </ul>
+      <h3>Misses: real rules the scanner did not catch</h3>
+      <ul>
+        <li><strong><code>ueberdosis/tiptap</code>:</strong> The scanner rated it AI-welcoming. Its <a href="https://github.com/ueberdosis/tiptap/blob/dceb48f0d2bfba410e1eb6d7c5a0d7818e7a6ccb/.github/ISSUE_TEMPLATE/bug_report.yml#L11">bug-report form</a> says “Please use simple, human-written English.” That one line in a template makes it Draft-Only.</li>
+        <li><strong><code>Wilfred/difftastic</code>:</strong> Also rated AI-welcoming. Its <a href="https://github.com/Wilfred/difftastic/blob/a192a6b7627d93a70c224a6d1892cbccb64ef326/AI_POLICY.md#L11-L12"><code>AI_POLICY.md</code></a> says “Interactions with other contributors must be human written. Comments on issues and PRs may not be written with LLMs.”</li>
+        <li><strong><code>Redocly/redocly-cli</code>:</strong> Both a false alarm and a miss: the scanner rated it <code>DENY</code> on a “no AI slop” heading in <code>AGENTS.md</code> (which actually welcomes AI-assisted code), while missing <a href="https://github.com/Redocly/redocly-cli/blob/580f871ab9c583233d141ceb891e02e413f88367/CONTRIBUTING.md#L8"><code>CONTRIBUTING.md</code></a>, which expects issue comments “in the contributor’s own words rather than generated by AI.” Two files, two answers. The stricter one wins, so the project is Draft-Only.</li>
+        <li><strong><code>paperless-ngx/paperless-ngx</code>:</strong> The scanner did reach <code>DENY</code> here, because it caught the hidden comment in the <a href="https://github.com/paperless-ngx/paperless-ngx/blob/835c4e51d0b145007bfac934009713dd8bbf3598/.github/pull_request_template.md#L5">pull-request template</a> asking any LLM to insert a fixed token, <code>ASLOP-PR-VERIFY</code>. It did not match the plain rule in <a href="https://github.com/paperless-ngx/paperless-ngx/blob/2829e780093db50a6077961ef448b092b61571c6/CONTRIBUTING.md#L76"><code>CONTRIBUTING.md</code></a>: “We will not accept PRs opened or submitted by AI agents…”. The verdict was right; the clearest reason needed a raw read.</li>
+        <li><strong><code>google-deepmind/formal-conjectures</code>:</strong> The rule lives on another website. <a href="https://github.com/google-deepmind/formal-conjectures/blob/2207c54d0dbe960de591d280f997b195bf3f6e28/CONTRIBUTING.md#L419-L420"><code>CONTRIBUTING.md</code></a> says “Follow the same AI usage conventions as Mathlib,” and <a href="https://leanprover-community.github.io/contribute/index.html">Mathlib’s contribution guide</a> says “Using an LLM when writing comments on GitHub or Zulip is not allowed: use your own words.” No scanner that reads only the repository can see that. I had already filed <a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>#7590</code></a> there with AI disclosure. Once we noticed the rule, I closed the issue myself on November 25 without an AI-written comment.</li>
+        <li><strong><code>webpro-nl/knip</code>:</strong> AI tools are welcome, but the policy asks people to type their follow-up comments themselves (quoted above). That makes it Draft-Only, not open for autonomous posting.</li>
+      </ul>
+      <p>
+        The pattern is consistent. The scanner is good at finding <em>where to look</em> and poor at deciding <em>what a sentence means</em>. Short phrases like “no AI slop” or a hidden formatting tip look alarming out of context. Real restrictions are often ordinary English (“human written”, “your own words”, “follow Mathlib”) spread across templates, policy files, and outside sites. Every scanner verdict that would allow posting now gets a raw read of each policy file, and the strictest rule across all of them wins. Following this audit, <code>v0.2.0</code> also records every file it fails to fetch so a partial scan cannot return an allow verdict quietly.
+      </p>
+
+      <h2 id="no-post">4. Deciding Not to Post Is a Result</h2>
+      <p>
+        Five of the 18 problems ended with a recorded <code>NO_POST</code>. In each case the policy allowed posting and the issue was real; posting would just have added nothing the maintainers did not already have:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Why we held back</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/docling-project/docling/issues/5586"><code>docling-project/docling#5586</code></a></td>
+              <td>Filed about 80 minutes earlier with a complete reproducer, the exact cause, and a tested fix branch waiting. Our local reproduction matched and added nothing new.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/google/adk-python/issues/8353"><code>google/adk-python#8353</code></a></td>
+              <td>Already included a runnable comparison, the root cause, a prior-commit precedent, and a ready fix. No open questions left.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/oven-sh/bun/issues/49597"><code>oven-sh/bun#49597</code></a></td>
+              <td>The project’s triage bot diagnosed it ten minutes after it was filed. The command involved exists only in canary builds, so our stable installs could not test it anyway.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/rolldown/rolldown/issues/11903"><code>rolldown/rolldown#11903</code></a></td>
+              <td>Opened by a core maintainer as a fully diagnosed design question. Confirming the race would not help decide the design.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/ratatui/ratatui/issues/2932"><code>ratatui/ratatui#2932</code></a></td>
+              <td>The next step needed information only the reporter had. We could not identify an unaddressed, reproducible bug to add.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        All five issues are still open, and each still has one comment or none. That is the point: a well-meant “I can reproduce this too” from an agent-assisted account costs a maintainer the same reading time as a useful comment. Each <code>NO_POST</code> keeps its local evidence and a held draft, so if a maintainer later asks for exactly that data, it is ready. A further rule kept us honest: at most two autonomous posts per repository per week, and nothing posted without a second model independently re-running the key checks.
+      </p>
+
+      <h2 id="outcomes">5. What Happened After Posting</h2>
+      <p>
+        Most posts from the November 25 round are too new to judge. The clearer evidence is the earlier round of contributions from November 18, checked live again on November 26 at 01:50 UTC. I list what changed upstream, not what I would like to take credit for. In most cases other people wrote the fixes.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Contribution</th>
+              <th>What I did</th>
+              <th>Live status (2026-11-26)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/modelcontextprotocol/inspector/issues/3021"><code>inspector#3021</code></a></td>
+              <td>Filed a reproducible bug: exporting <code>MCP_CATALOG_PATH</code> broke <code>--config</code> in all four clients.</td>
+              <td>Closed as completed 2026-11-24; maintainer fix <a href="https://github.com/modelcontextprotocol/inspector/pull/3034"><code>PR #3034</code></a> merged into <code>v2/main</code>.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/ActivityWatch/activitywatch/issues/1537"><code>activitywatch#1537</code></a></td>
+              <td>Verified end-to-end that the web UI hid the server’s readable error behind an opaque HTTP 500 alert.</td>
+              <td>A contributor opened <a href="https://github.com/ActivityWatch/aw-webui/pull/1294"><code>aw-webui#1294</code></a> nine minutes later; it was merged 2026-11-22. The parent issue stays open pending the reporter’s Windows details.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/modelcontextprotocol/registry/issues/1862"><code>registry#1862</code></a></td>
+              <td>Classified a 50-entry live sample, finding npm “unpublished” tombstones that answer HTTP 200 and PyPI version-normalization false alarms.</td>
+              <td>Closed as completed 2026-11-24 after maintainer PRs <a href="https://github.com/modelcontextprotocol/registry/pull/1895"><code>#1895</code></a>, <a href="https://github.com/modelcontextprotocol/registry/pull/1902"><code>#1902</code></a> and <a href="https://github.com/modelcontextprotocol/registry/pull/1910"><code>#1910</code></a> merged; the closing comment thanked the tombstone and PEP 440 breakdown. Another contributor’s tombstone fix, <a href="https://github.com/modelcontextprotocol/registry/pull/1868"><code>#1868</code></a>, is still open.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/google-deepmind/formal-conjectures/issues/7590"><code>formal-conjectures#7590</code></a></td>
+              <td>Reported eight statements whose answer ignored a parameter, each backed by a machine-checked Lean proof.</td>
+              <td>All eight fixed on <code>main</code> by other contributors’ PRs <a href="https://github.com/google-deepmind/formal-conjectures/pull/7946"><code>#7946</code></a>, <a href="https://github.com/google-deepmind/formal-conjectures/pull/8015"><code>#8015</code></a> and <a href="https://github.com/google-deepmind/formal-conjectures/pull/7990"><code>#7990</code></a> (the last merged 2026-11-23). I closed the issue as completed 2026-11-25.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/pydantic/pydantic-ai/issues/13937"><code>pydantic-ai#13937</code></a></td>
+              <td>Posted a minimal offline reproduction of all four crash cases plus a control.</td>
+              <td>Closed as completed 2026-11-23 when <a href="https://github.com/pydantic/pydantic-ai/pull/14198"><code>PR #14198</code></a> merged.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/google/adk-python/issues/8247"><code>adk-python#8247</code></a></td>
+              <td>Filed a documentation bug: a Quick Start snippet used an argument name that fails validation.</td>
+              <td>Confirmed by a maintainer 2026-11-23 and assigned; fix <a href="https://github.com/google/adk-python/pull/8249"><code>PR #8249</code></a> is still open.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Early signals from the nine November 25 posts: a fix pull request for <a href="https://github.com/github/spec-kit/issues/5566"><code>spec-kit#5566</code></a> (<a href="https://github.com/github/spec-kit/pull/5571"><code>PR #5571</code></a>, still open) appeared twelve minutes after the verification comment; the issue’s reporter reproduced every finding on <a href="https://github.com/UKGovernmentBEIS/inspect_ai/issues/6745"><code>inspect_ai#6745</code></a>; a second contributor confirmed <a href="https://github.com/colinhacks/zod/issues/6779"><code>zod#6779</code></a>; and <a href="https://github.com/npm/cli/issues/10355"><code>npm/cli#10355</code></a> now carries a “Triage Requested” label. The other five posts have no replies yet. All nine issues are still open.
+      </p>
+
+      <h2 id="checklist">6. A Reusable Pre-Flight Checklist</h2>
+      <ol>
+        <li><strong>Run the scanner first, then read every file it names.</strong> Treat its verdict as a list of places to look, not an answer.</li>
+        <li><strong>Read the raw source, not the rendered page.</strong> Hidden HTML comments and <code>display: none</code> blocks only show up in the raw file.</li>
+        <li><strong>Check every place a rule can live:</strong> <code>CONTRIBUTING</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>AI_POLICY.md</code>, every issue and pull-request template, <code>VOUCHED.td</code>, the organization’s <code>.github</code> repository, and any outside policy those files point to.</li>
+        <li><strong>Apply the strictest rule.</strong> If one file welcomes AI and another asks for your own words, write your own words.</li>
+        <li><strong>Look for linked pull requests and maintainer replies before doing the work.</strong> A fix already in review usually means there is nothing to add.</li>
+        <li><strong>Write down why you are not posting.</strong> A recorded <code>NO_POST</code> with its evidence is cheaper to revisit than a comment that wasted someone’s time.</li>
+        <li><strong>Re-check live status before citing an outcome.</strong> Every status in this note was read from GitHub on the day it was published.</li>
+      </ol>
+
+      <h2 id="limits">7. Scope &amp; Honest Limits</h2>
+      <ul>
+        <li><strong>This is a one-day snapshot:</strong> Policies change. Every policy link above is pinned to the commit we read, so a later edit will not silently change what this note quotes.</li>
+        <li><strong>Counts are scanner buckets, not final judgments:</strong> The 22 <code>DENY</code> and 22 <code>DRAFT_ONLY</code> figures are the automated first pass. The corrections in section 3 are the ones we confirmed by reading raw files. Others may exist among the 270 repositories with no matching rule.</li>
+        <li><strong>The scanner fixes shipped after the audit:</strong> The audit above ran on <code>v0.1.1</code>. Paired regression tests for these false alarms and misses, plus recording failed fetches so partial scans require manual review, shipped in <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.2.0"><code>agent-verification-playbook v0.2.0</code></a>.</li>
+        <li><strong>I do not read code line by line:</strong> The audit, the reproductions, and this draft were produced with AI assistance under my direction. They were checked by independent re-runs and live GitHub reads, not by my own code review.</li>
+        <li><strong>Outcomes are not proof of impact:</strong> Upstream fixes were mostly written by maintainers and other contributors. The table records what changed, and it does not claim that a given comment caused it.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Related Notes &amp; Toolkit</strong>
+        The scanner and checklists live in <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook"><code>KilianTheMagnificent/agent-verification-playbook</code></a>. For how each individual contribution is checked without reading code, see <a href="verifying-ai-contributions-without-reading-code.html">Verifying AI-Assisted Contributions Without Reading Code</a>; for the Lean proofs behind <code>formal-conjectures#7590</code>, see <a href="lean4-verifier-adversarial-suite.html">Checking Untrusted AI-Authored Lean 4 Proofs</a>.
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <span><a href="../">← Back to Notes</a></span>
+      <span><a href="coordinating-coding-agents-with-ci-oracles.html">← Previous: Coordinating Coding Agents</a></span>
+    </footer>
+  </div>
+</body>
+</html>
