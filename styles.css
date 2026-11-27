@@ -327,6 +327,8 @@ code {
   padding: 0.14em 0.36em;
   border-radius: 4px;
   border: 1px solid var(--border);
+  /* Long names, hashes and patterns wrap instead of widening the page on phones. */
+  overflow-wrap: anywhere;
 }
 
 pre {
@@ -344,6 +346,12 @@ pre code {
   border: none;
   padding: 0;
   font-size: 0.83rem;
+}
+
+/* Code blocks and tables scroll inside their own box, so keep names there whole. */
+pre code,
+.table-wrap code {
+  overflow-wrap: normal;
 }
 
 /* Tables */

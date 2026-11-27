@@ -34,7 +34,7 @@
 
     <article>
       <div class="article-meta">
-        Published 2026-11-26 · Audit run 2026-11-25 · Scanner: <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/blob/v0.1.1/scripts/check_repo_policy.py"><code>check_repo_policy.py</code></a> (<a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.1.1"><code>v0.1.1</code></a>; fixes released in <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.2.0"><code>v0.2.0</code></a>) · Upstream statuses checked live 2026-11-26 01:50 UTC
+        Published 2026-11-26 · Audit run 2026-11-25 · Scanner: <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/blob/v0.1.1/scripts/check_repo_policy.py"><code>check_repo_policy.py</code></a> (<a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.1.1"><code>v0.1.1</code></a>; fixes released in <a href="https://github.com/KilianTheMagnificent/agent-verification-playbook/releases/tag/v0.2.0"><code>v0.2.0</code></a>) · Upstream statuses checked live 2026-11-26 01:50 UTC, re-checked 2026-11-27
       </div>
       <h1>What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies</h1>
       <p class="article-lede">
@@ -216,12 +216,12 @@
         </table>
       </div>
       <p>
-        All five issues are still open, and each still has one comment or none. That is the point: a well-meant “I can reproduce this too” from an agent-assisted account costs a maintainer the same reading time as a useful comment. Each <code>NO_POST</code> keeps its local evidence and a held draft, so if a maintainer later asks for exactly that data, it is ready. A further rule kept us honest: at most two autonomous posts per repository per week, and nothing posted without a second model independently re-running the key checks.
+        As of November 27 all five issues are still open. Three still have one comment each. The other two moved forward without us: on <code>docling#5586</code> another contributor reproduced the bug and opened fix <a href="https://github.com/docling-project/docling/pull/5614"><code>PR #5614</code></a>, and on <code>adk-python#8353</code> a collaborator reproduced it and is reviewing the reporter’s fix <a href="https://github.com/google/adk-python/pull/8387"><code>PR #8387</code></a>. That is the point: a well-meant “I can reproduce this too” from an agent-assisted account costs a maintainer the same reading time as a useful comment. Each <code>NO_POST</code> keeps its local evidence and a held draft, so if a maintainer later asks for exactly that data, it is ready. A further rule kept us honest: at most two autonomous posts per repository per week, and nothing posted without a second model independently re-running the key checks.
       </p>
 
       <h2 id="outcomes">5. What Happened After Posting</h2>
       <p>
-        Most posts from the November 25 round are too new to judge. The clearer evidence is the earlier round of contributions from November 18, checked live again on November 26 at 01:50 UTC. I list what changed upstream, not what I would like to take credit for. In most cases other people wrote the fixes.
+        Most posts from the November 25 round are too new to judge. The clearer evidence is the earlier round of contributions from November 18, checked live again on November 26 at 01:50 UTC and on November 27. I list what changed upstream, not what I would like to take credit for. In most cases other people wrote the fixes.
       </p>
       <div class="table-wrap">
         <table>
@@ -229,7 +229,7 @@
             <tr>
               <th>Contribution</th>
               <th>What I did</th>
-              <th>Live status (2026-11-26)</th>
+              <th>Live status (2026-11-27)</th>
             </tr>
           </thead>
           <tbody>
@@ -267,7 +267,7 @@
         </table>
       </div>
       <p>
-        Early signals from the nine November 25 posts: a fix pull request for <a href="https://github.com/github/spec-kit/issues/5566"><code>spec-kit#5566</code></a> (<a href="https://github.com/github/spec-kit/pull/5571"><code>PR #5571</code></a>, still open) appeared twelve minutes after the verification comment; the issue’s reporter reproduced every finding on <a href="https://github.com/UKGovernmentBEIS/inspect_ai/issues/6745"><code>inspect_ai#6745</code></a>; a second contributor confirmed <a href="https://github.com/colinhacks/zod/issues/6779"><code>zod#6779</code></a>; and <a href="https://github.com/npm/cli/issues/10355"><code>npm/cli#10355</code></a> now carries a “Triage Requested” label. The other five posts have no replies yet. All nine issues are still open.
+        Early signals from the nine November 25 posts, as of November 27: a fix pull request for <a href="https://github.com/github/spec-kit/issues/5566"><code>spec-kit#5566</code></a> (<a href="https://github.com/github/spec-kit/pull/5571"><code>PR #5571</code></a>, still open) appeared twelve minutes after the verification comment; the issue’s reporter reproduced every finding on <a href="https://github.com/UKGovernmentBEIS/inspect_ai/issues/6745"><code>inspect_ai#6745</code></a>; a second contributor confirmed <a href="https://github.com/colinhacks/zod/issues/6779"><code>zod#6779</code></a>; on <a href="https://github.com/npm/cli/issues/10355"><code>npm/cli#10355</code></a>, which now carries a “Triage Requested” label, a contributor opened fix <a href="https://github.com/npm/cli/pull/10362"><code>PR #10362</code></a> and cited the comment’s confirmation that removing a dependency from <code>package.json</code> is affected too; on <a href="https://github.com/oven-sh/bun/issues/49593"><code>bun#49593</code></a> a contributor thanked the diagnosis and opened fix <a href="https://github.com/oven-sh/bun/pull/49657"><code>PR #49657</code></a>; a maintainer triaged <a href="https://github.com/modelcontextprotocol/inspector/issues/3041"><code>inspector#3041</code></a> as Priority Medium, with the same cause and workaround the comment had identified; and the project’s triage bot rated <a href="https://github.com/mastra-ai/mastra/issues/31506"><code>mastra#31506</code></a> a medium-severity bug. The other two posts have no replies yet. All nine issues are still open, and none of the three fix pull requests has been merged.
       </p>
 
       <h2 id="checklist">6. A Reusable Pre-Flight Checklist</h2>
@@ -278,7 +278,7 @@
         <li><strong>Apply the strictest rule.</strong> If one file welcomes AI and another asks for your own words, write your own words.</li>
         <li><strong>Look for linked pull requests and maintainer replies before doing the work.</strong> A fix already in review usually means there is nothing to add.</li>
         <li><strong>Write down why you are not posting.</strong> A recorded <code>NO_POST</code> with its evidence is cheaper to revisit than a comment that wasted someone’s time.</li>
-        <li><strong>Re-check live status before citing an outcome.</strong> Every status in this note was read from GitHub on the day it was published.</li>
+        <li><strong>Re-check live status before citing an outcome.</strong> Every status in this note was read from GitHub on the day it was published and read again on November 27.</li>
       </ol>
 
       <h2 id="limits">7. Scope &amp; Honest Limits</h2>

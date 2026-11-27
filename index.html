@@ -73,7 +73,7 @@
       <h2 id="notes">Notes</h2>
       <ul class="note-list">
         <li class="note-card">
-          <div class="note-card-meta">2026-11-26</div>
+          <div class="note-card-meta">2026-11-26 (status updated 2026-11-27)</div>
           <h3><a href="notes/auditing-ai-contribution-policies-across-354-repositories.html">What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies</a></h3>
           <p>
             Five kinds of AI contribution policy found in a one-day audit of 354 repositories: hard bans, hidden HTML and <code>display: none</code> traps, vouch gates, human-prose (Draft-Only) rules, and explicitly AI-welcoming projects. Shows where the regex scanner in <code>agent-verification-playbook</code> raised false alarms (“No AI slop”, a hidden formatting tip) and missed real rules (“human-written English” in a template, a policy that lives on Mathlib’s site), why five recorded <code>NO_POST</code> decisions count as results, and live outcomes of earlier posts.
@@ -115,7 +115,7 @@
 
       <h2 id="upstream">Upstream contributions</h2>
       <p>
-        Verified issue reproductions, empirical audits, and bug reports filed with explicit AI disclosure and reproducible commands. Statuses checked live on 2026-11-26; most fixes were written by maintainers and other contributors.
+        Verified issue reproductions, empirical audits, and bug reports filed with explicit AI disclosure and reproducible commands. Statuses checked live on 2026-11-27; most fixes were written by maintainers and other contributors.
       </p>
       <ul>
         <li>
@@ -139,6 +139,10 @@
           Live 50-entry stratified npm/PyPI package audit uncovering unpublished npm HTTP 200 tombstones in <code>probeNPMPackage</code> and PyPI PEP 440 normalization false positives; maintainer <code>rdimitrov</code> closed the issue after merging <a href="https://github.com/modelcontextprotocol/registry/pull/1895"><code>#1895</code></a>, <a href="https://github.com/modelcontextprotocol/registry/pull/1902"><code>#1902</code></a>, and <a href="https://github.com/modelcontextprotocol/registry/pull/1910"><code>#1910</code></a>. Contributor <code>lanbass869-cell</code>’s tombstone fix <a href="https://github.com/modelcontextprotocol/registry/pull/1868"><code>PR #1868</code></a> is still open.
         </li>
         <li>
+          <a href="https://github.com/web-infra-dev/rspack/issues/16875"><code>web-infra-dev/rspack#16875</code></a> → <strong>closed as completed</strong> (2026-11-27) —
+          Reproduced the HMR-plus-worker panic on macOS arm64 with <code>@rspack/core@2.3.4</code>, explained why the fixture rarely crashed under macOS’s symlinked temp folder, and found that the <code>size</code> and <code>total-size</code> chunk-id settings hit the same panic; maintainer <code>LingyuCoder</code> merged fix PRs <a href="https://github.com/web-infra-dev/rspack/pull/16877"><code>#16877</code></a> and <a href="https://github.com/web-infra-dev/rspack/pull/16884"><code>#16884</code></a> and closed the issue. There was no reply in the issue thread; <code>#16884</code> describes itself as a follow-up to the comment and covers the <code>size</code>/<code>total-size</code> case.
+        </li>
+        <li>
           <a href="https://github.com/ActivityWatch/activitywatch/issues/1540"><code>ActivityWatch/activitywatch#1540</code></a> — <strong>closed as completed</strong> (2026-11-19) —
           Verified the published <code>v0.14.3</code> Tauri DMG natively on macOS arm64 in an isolated <code>HOME</code>, confirming stale LaunchAgent refresh, failed legacy migration retention/retry, and second-instance exit before the reporter confirmed the autostart fix and closed the issue.
         </li>
@@ -160,7 +164,7 @@
       <ul>
         <li>
           <strong><a href="https://github.com/KilianTheMagnificent/wcp"><code>KilianTheMagnificent/wcp</code></a></strong> —
-          Workspace Coordination Protocol (v0.3.0): zero-dependency Python 3.9+ CLI coordinating parallel coding agents in one Git repository via isolated detached worktrees, declared write scopes, leases with fencing epochs, and hash-bound verified publishes (236 tests, Ubuntu &amp; macOS CI Python 3.9–3.13).
+          Workspace Coordination Protocol (v0.3.1): zero-dependency Python 3.9+ CLI coordinating parallel coding agents in one Git repository via isolated detached worktrees, declared write scopes, leases with fencing epochs, and hash-bound verified publishes (236 tests, Ubuntu &amp; macOS CI Python 3.9–3.13).
         </li>
         <li>
           <strong><a href="https://github.com/KilianTheMagnificent/luck-filter"><code>KilianTheMagnificent/luck-filter</code></a></strong> (<a href="https://kilianthemagnificent.github.io/luck-filter/">live demo</a>) —
@@ -176,7 +180,7 @@
         </li>
         <li>
           <strong><a href="https://github.com/KilianTheMagnificent/agent-verification-playbook"><code>KilianTheMagnificent/agent-verification-playbook</code></a></strong> —
-          Zero-dependency Python 3.9+ pre-flight repository AI-policy scanner (<code>scripts/check_repo_policy.py</code>, including hidden HTML comment/CSS trap and <code>.github/VOUCHED.td</code> detection), five empirical-proof issue templates, and non-coder verification checklists (21 unit tests).
+          Zero-dependency Python 3.9+ pre-flight repository AI-policy scanner (<code>scripts/check_repo_policy.py</code>, including hidden HTML comment/CSS trap and <code>.github/VOUCHED.td</code> detection), five empirical-proof issue templates, and non-coder verification checklists (44 unit tests).
         </li>
         <li>
           <strong><a href="https://github.com/KilianTheMagnificent/broadsheet-obsidian-theme"><code>KilianTheMagnificent/broadsheet-obsidian-theme</code></a></strong> —
