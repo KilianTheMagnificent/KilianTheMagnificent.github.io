@@ -5,7 +5,7 @@
   <id>https://kilianthemagnificent.github.io/</id>
   <link href="https://kilianthemagnificent.github.io/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kilianthemagnificent.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-11-27T21:25:00Z</updated>
+  <updated>2026-12-03T15:38:00Z</updated>
   <author>
     <name>Andre Romero-Carey</name>
     <uri>https://github.com/KilianTheMagnificent</uri>
@@ -16,7 +16,7 @@
     <id>https://kilianthemagnificent.github.io/notes/auditing-ai-contribution-policies-across-354-repositories.html</id>
     <link href="https://kilianthemagnificent.github.io/notes/auditing-ai-contribution-policies-across-354-repositories.html" rel="alternate" type="text/html"/>
     <published>2026-11-26T02:00:00Z</published>
-    <updated>2026-11-27T21:25:00Z</updated>
+    <updated>2026-12-03T15:38:00Z</updated>
     <summary>What a one-day audit of 354 open-source repositories found about AI contribution policies: hard bans, hidden HTML and display:none traps, vouch gates, human-prose Draft-Only rules, and AI-welcoming projects; where a regex policy scanner raised false alarms and missed real rules; why five recorded NO_POST decisions count as results; and live outcomes of earlier posts.</summary>
   </entry>
 
@@ -25,8 +25,8 @@
     <id>https://kilianthemagnificent.github.io/notes/coordinating-coding-agents-with-ci-oracles.html</id>
     <link href="https://kilianthemagnificent.github.io/notes/coordinating-coding-agents-with-ci-oracles.html" rel="alternate" type="text/html"/>
     <published>2026-11-18T22:00:00Z</published>
-    <updated>2026-11-18T22:00:00Z</updated>
-    <summary>How a non-coder isolates parallel coding agents with wcp and uses multi-version Linux GitHub Actions CI as an independent oracle to catch five real cross-platform, concurrency, and floating-point bugs across wcp (232 tests) and luck-filter (55 tests).</summary>
+    <updated>2026-12-03T15:38:00Z</updated>
+    <summary>How a non-coder isolates parallel coding agents with wcp and uses multi-version Linux GitHub Actions CI as an independent oracle to catch five real cross-platform, concurrency, and floating-point bugs across wcp (236 tests) and luck-filter (58 self-checks).</summary>
   </entry>
 
   <entry>

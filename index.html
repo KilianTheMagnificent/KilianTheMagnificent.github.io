@@ -73,7 +73,7 @@
       <h2 id="notes">Notes</h2>
       <ul class="note-list">
         <li class="note-card">
-          <div class="note-card-meta">2026-11-26 (status updated 2026-11-27)</div>
+          <div class="note-card-meta">2026-11-26 (status updated 2026-12-03)</div>
           <h3><a href="notes/auditing-ai-contribution-policies-across-354-repositories.html">What Auditing 354 Open-Source Repositories Taught Us About AI Contribution Policies</a></h3>
           <p>
             Five kinds of AI contribution policy found in a one-day audit of 354 repositories: hard bans, hidden HTML and <code>display: none</code> traps, vouch gates, human-prose (Draft-Only) rules, and explicitly AI-welcoming projects. Shows where the regex scanner in <code>agent-verification-playbook</code> raised false alarms (“No AI slop”, a hidden formatting tip) and missed real rules (“human-written English” in a template, a policy that lives on Mathlib’s site), why five recorded <code>NO_POST</code> decisions count as results, and live outcomes of earlier posts.
@@ -81,10 +81,10 @@
         </li>
 
         <li class="note-card">
-          <div class="note-card-meta">2026-11-18</div>
+          <div class="note-card-meta">2026-11-18 (updated 2026-12-03)</div>
           <h3><a href="notes/coordinating-coding-agents-with-ci-oracles.html">Coordinating Coding Agents and Catching Real Bugs with CI Oracles</a></h3>
           <p>
-            How a non-coder isolates parallel coding agents behind a worktree protocol (<code>wcp</code>) and uses multi-version Linux GitHub Actions CI as an independent oracle to catch real bugs without reading code. Documents five verified bugs across <code>wcp</code> (232 tests: Python 3.14 SQLite <code>ResourceWarning</code>s, Linux <code>fchmodat(AT_SYMLINK_NOFOLLOW)</code> replaced with <code>O_NOFOLLOW</code> + <code>os.fstat</code> + <code>os.fchmod</code>, a PID-1 grandchild reaping race, and a real <code>Runner.summary()</code> pause-race) and <code>luck-filter</code> (55 tests: glibc <code>lgamma</code>/<code>exp</code> rounding drift at <code>binomial_test(0, 10, 0.5)</code> plus the <code>p0 == 1.0</code> boundary fix).
+            How a non-coder isolates parallel coding agents behind a worktree protocol (<code>wcp</code>) and uses multi-version Linux GitHub Actions CI as an independent oracle to catch real bugs without reading code. Documents five verified bugs across <code>wcp</code> (236 tests: Python 3.14 SQLite <code>ResourceWarning</code>s, Linux <code>fchmodat(AT_SYMLINK_NOFOLLOW)</code> replaced with <code>O_NOFOLLOW</code> + <code>os.fstat</code> + <code>os.fchmod</code>, a PID-1 grandchild reaping race, and a real <code>Runner.summary()</code> pause-race) and <code>luck-filter</code> (58 self-checks: glibc <code>lgamma</code>/<code>exp</code> rounding drift at <code>binomial_test(0, 10, 0.5)</code> plus the <code>p0 == 1.0</code> boundary fix).
           </p>
         </li>
 
@@ -115,9 +115,49 @@
 
       <h2 id="upstream">Upstream contributions</h2>
       <p>
-        Verified issue reproductions, empirical audits, and bug reports filed with explicit AI disclosure and reproducible commands. Statuses checked live on 2026-11-27; most fixes were written by maintainers and other contributors.
+        Verified issue reproductions, empirical audits, and bug reports filed with explicit AI disclosure and reproducible commands. Statuses checked live on 2026-12-03; most fixes were written by maintainers and other contributors.
       </p>
       <ul>
+        <li>
+          <a href="https://github.com/mastra-ai/mastra/issues/31774"><code>mastra-ai/mastra#31774</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/mastra-ai/mastra/pull/32071"><code>PR #32071</code></a> and <a href="https://github.com/mastra-ai/mastra/pull/32081"><code>PR #32081</code></a> (2026-12-03) —
+          Reproduced the untested PostgreSQL side on <code>@mastra/pg</code> / PostgreSQL 17, pinpointing why <code>"name"</code> (<code>COLLATE "C"</code> + <code>ILIKE</code>) missed non-ASCII capitals across locales; maintainer <code>TylerBarnes</code> merged fixes for LibSQL (<code>#32071</code>) and PostgreSQL (<code>#32081</code>).
+        </li>
+        <li>
+          <a href="https://github.com/pydantic/pydantic-ai/issues/13388"><code>pydantic/pydantic-ai#13388</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/pydantic/pydantic-ai/pull/15794"><code>PR #15794</code></a> (2026-12-02; maintainer thanked the repro) —
+          Two-run offline <code>Agent</code> reproduction confirming unsigned <code>ThinkingPart</code> drop after an interrupted OpenAI Responses stream while <code>function_call</code> kept its ID; maintainer <code>dsfaccini</code> thanked the offline repro and merged the fix.
+        </li>
+        <li>
+          <a href="https://github.com/tmux/tmux/issues/5919"><code>tmux/tmux#5919</code></a> → <strong>closed as completed</strong> (2026-12-02) —
+          Reproduced copy-mode line-number gutter clipping on macOS (showing hidden columns equal gutter width and verifying wide-character/wrap behavior and intact copy output); maintainer <code>nicm</code> posted a horizontal panning fix and applied it to OpenBSD.
+        </li>
+        <li>
+          <a href="https://github.com/openai/openai-agents-python/issues/5995"><code>openai/openai-agents-python#5995</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/openai/openai-agents-python/pull/6292"><code>PR #6292</code></a> (2026-12-01; thanked &amp; credited) —
+          Standalone offline <code>ScriptedResponses</code> reproduction confirming the unawaited approval path on <code>v0.24.0-alpha.8</code> and <code>feat/codex-harness</code>; maintainer <code>markstuart-oai</code> thanked and credited the wheel check in the thread and merged PR body.
+        </li>
+        <li>
+          <a href="https://github.com/openai/openai-agents-python/issues/6036"><code>openai/openai-agents-python#6036</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/openai/openai-agents-python/pull/6178"><code>PR #6178</code></a> (2026-11-30) —
+          Offline <code>ScriptedRealtimeModel</code> verification covering <code>debounce_text_length=1</code>, duplicate-check overshoot, audio retirement ordering, and superseded <code>response_id</code> leaks; contributor <code>MagicBeards</code> mapped the findings onto their branch and maintainer <code>markstuart-oai</code> confirmed the fix in <code>0.26.0</code>/<code>0.26.1</code> and thanked everyone who checked the timing.
+        </li>
+        <li>
+          <a href="https://github.com/modelcontextprotocol/servers/issues/5610"><code>modelcontextprotocol/servers#5610</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/modelcontextprotocol/servers/pull/5710"><code>PR #5710</code></a> and <a href="https://github.com/modelcontextprotocol/servers/pull/5722"><code>PR #5722</code></a> (2026-11-30; maintainer thanked the measurements) —
+          Audited <code>mcp-server-git</code> over stdio with <code>--repository</code>, documenting missing <code>initialize.instructions</code> and undocumented <code>repo_path</code> tool schemas; maintainer <code>cliffhall</code> thanked the measurements for settling the design choice and merged both PRs.
+        </li>
+        <li>
+          <a href="https://github.com/modelcontextprotocol/servers/issues/5609"><code>modelcontextprotocol/servers#5609</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/modelcontextprotocol/servers/pull/5706"><code>PR #5706</code></a> (2026-11-30) —
+          Tested <code>@modelcontextprotocol/server-memory</code> across nine malformed-line shapes over stdio, uncovering silent skips that still count toward <code>MEMORY_MAX_FILE_BYTES</code>; maintainer <code>cliffhall</code> merged the README documentation fix.
+        </li>
+        <li>
+          <a href="https://github.com/modelcontextprotocol/servers/issues/5686"><code>modelcontextprotocol/servers#5686</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/modelcontextprotocol/servers/pull/5716"><code>PR #5716</code></a> (2026-11-30) —
+          Confirmed inverted <code>is_dst</code> for <code>Europe/Dublin</code> across all three <code>mcp-server-time</code> tools and flagged standard-offset-change counterexamples (<code>Asia/Pyongyang</code> 2018, <code>America/Caracas</code> 2016) to the suggested January/July heuristic; maintainer <code>cliffhall</code> cited the counterexamples and merged the fix across all three tools.
+        </li>
+        <li>
+          <a href="https://github.com/modelcontextprotocol/inspector/issues/3041"><code>modelcontextprotocol/inspector#3041</code></a> → <strong>closed as completed</strong>, fixed in merged <a href="https://github.com/modelcontextprotocol/inspector/pull/3090"><code>PR #3090</code></a> (2026-11-30) —
+          Traced empty TUI lists to the shared <code>paginatedLists: true</code> Web-vs-TUI state mismatch and verified a restart workaround; maintainer <code>cliffhall</code> merged the fix into <code>v2/main</code>, citing the diagnosis in the issue’s comments.
+        </li>
+        <li>
+          <a href="https://github.com/modelcontextprotocol/inspector/issues/3066"><code>modelcontextprotocol/inspector#3066</code></a> → <strong>closed as duplicate of <a href="https://github.com/modelcontextprotocol/inspector/issues/3069"><code>#3069</code></a>, fixed in merged <a href="https://github.com/modelcontextprotocol/inspector/pull/3085"><code>PR #3085</code></a></strong> (2026-11-30) —
+          Filed a v2 bug where <code>-e KEY=</code> was rejected across all four Inspector clients (<code>--cli</code>, <code>--web</code>, <code>--tui</code>, <code>mcpdo</code>); maintainer <code>cliffhall</code> merged <code>#3085</code> covering all four <code>-e</code> paths and explicitly addressed <code>#3066</code>’s parent-shell observation.
+        </li>
         <li>
           <a href="https://github.com/modelcontextprotocol/inspector/issues/2980"><code>modelcontextprotocol/inspector#2980</code></a> → <strong>merged</strong> in <a href="https://github.com/modelcontextprotocol/inspector/pull/3016"><code>PR #3016</code></a> (2026-11-18; credited) —
           Tested <code>test-servers/configs/demo.json</code> over stdio against the 2.15.0 fixture and proposed it as the runnable stdio config example; maintainer <code>cliffhall</code> shipped the example and tool-list check in merged <code>PR #3016</code>.
@@ -153,10 +193,6 @@
         <li>
           <a href="https://github.com/google/adk-python/issues/8247"><code>google/adk-python#8247</code></a> → <strong>confirmed &amp; assigned; fix PR open</strong> (<a href="https://github.com/google/adk-python/pull/8249"><code>PR #8249</code></a>) —
           Reproduced a Pydantic <code>extra_forbidden</code> failure in the Redis integration Quick Start snippet (<code>Agent(instructions=...)</code> instead of <code>instruction=</code>); maintainer <code>sanketpatil06</code> confirmed it on 2026-11-23, and fix <code>PR #8249</code> is still open.
-        </li>
-        <li>
-          <a href="https://github.com/openai/openai-agents-python/issues/6036"><code>openai/openai-agents-python#6036</code></a> (2026-11-18; <strong>open, confirmed on fix branch</strong>) —
-          Offline <code>ScriptedRealtimeModel</code> verification covering <code>debounce_text_length=1</code>, duplicate-check overshoot, audio retirement ordering, and superseded <code>response_id</code> leaks; contributor <code>MagicBeards</code> confirmed and mapped all three findings onto fix branch <code>f24ea36d</code>.
         </li>
       </ul>
 

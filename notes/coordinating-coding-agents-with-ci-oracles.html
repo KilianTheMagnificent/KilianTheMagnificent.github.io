@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coordinating Coding Agents and Catching Real Bugs with CI Oracles — Andre Romero-Carey</title>
-  <meta name="description" content="How a non-coder coordinates parallel coding agents with wcp and uses Linux GitHub Actions CI as an independent oracle to catch five real cross-platform, concurrency, and floating-point bugs across wcp (232 tests) and luck-filter (55 tests).">
+  <meta name="description" content="How a non-coder coordinates parallel coding agents with wcp and uses Linux GitHub Actions CI as an independent oracle to catch five real cross-platform, concurrency, and floating-point bugs across wcp (236 tests) and luck-filter (58 self-checks).">
   <meta name="author" content="Andre Romero-Carey">
   <meta property="og:title" content="Coordinating Coding Agents and Catching Real Bugs with CI Oracles — Andre Romero-Carey">
-  <meta property="og:description" content="How a non-coder coordinates parallel coding agents with wcp and uses Linux GitHub Actions CI as an independent oracle to catch five real cross-platform, concurrency, and floating-point bugs across wcp (232 tests) and luck-filter (55 tests).">
+  <meta property="og:description" content="How a non-coder coordinates parallel coding agents with wcp and uses Linux GitHub Actions CI as an independent oracle to catch five real cross-platform, concurrency, and floating-point bugs across wcp (236 tests) and luck-filter (58 self-checks).">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kilianthemagnificent.github.io/notes/coordinating-coding-agents-with-ci-oracles.html">
   <meta property="og:image" content="https://kilianthemagnificent.github.io/og-card.png">
@@ -36,11 +36,11 @@
 
     <article>
       <div class="article-meta">
-        Published 2026-11-18 · Repos: <a href="https://github.com/KilianTheMagnificent/wcp"><code>KilianTheMagnificent/wcp</code></a> (<code>a3e20b8</code>), <a href="https://github.com/KilianTheMagnificent/luck-filter"><code>KilianTheMagnificent/luck-filter</code></a> (<code>3180f16</code>) · Oracles: Ubuntu CI (Python 3.11–3.13) + local Python 3.14
+        Published 2026-11-18 (updated 2026-12-03) · Repos: <a href="https://github.com/KilianTheMagnificent/wcp"><code>KilianTheMagnificent/wcp</code></a> (<code>a3e20b8</code>; 236 tests on <code>main</code>), <a href="https://github.com/KilianTheMagnificent/luck-filter"><code>KilianTheMagnificent/luck-filter</code></a> (<code>3180f16</code>; 58 self-checks on <code>main</code>) · Oracles: Ubuntu CI (Python 3.11–3.13) + local Python 3.14
       </div>
       <h1>Coordinating Coding Agents and Catching Real Bugs with CI Oracles</h1>
       <p class="article-lede">
-        Running multiple coding agents on the same repository fails in two predictable ways: parallel agents overwrite or silently invalidate each other's files, and tests that pass on a single macOS laptop hide operating-system, math-library, and scheduling bugs. As a non-coder directing AI assistants without reading Python implementations line by line, I cannot spot a Linux syscall mismatch or a subtle pause-race by eyeballing a diff. What works instead is pairing workspace isolation (<a href="https://github.com/KilianTheMagnificent/wcp"><code>wcp</code></a>) with a clean, multi-version Linux CI runner as an independent oracle. On November 18, 2026, pushing two stdlib-only Python repositories—<code>wcp</code> (232 tests) and <a href="https://github.com/KilianTheMagnificent/luck-filter"><code>luck-filter</code></a> (55 tests)—to GitHub Actions Ubuntu CI immediately exposed five concrete bugs that passed locally on macOS. This note records every one of them with exact commit SHAs, error messages, code changes, and reproducible commands.
+        Running multiple coding agents on the same repository fails in two predictable ways: parallel agents overwrite or silently invalidate each other's files, and tests that pass on a single macOS laptop hide operating-system, math-library, and scheduling bugs. As a non-coder directing AI assistants without reading Python implementations line by line, I cannot spot a Linux syscall mismatch or a subtle pause-race by eyeballing a diff. What works instead is pairing workspace isolation (<a href="https://github.com/KilianTheMagnificent/wcp"><code>wcp</code></a>) with a clean, multi-version Linux CI runner as an independent oracle. On November 18, 2026, pushing two stdlib-only Python repositories—<code>wcp</code> (232 tests at commit <code>a3e20b8</code>; 236 on current <code>main</code>) and <a href="https://github.com/KilianTheMagnificent/luck-filter"><code>luck-filter</code></a> (55 self-checks at commit <code>3180f16</code>; 58 on current <code>main</code>)—to GitHub Actions Ubuntu CI immediately exposed five concrete bugs that passed locally on macOS. This note records every one of them with exact commit SHAs, error messages, code changes, and reproducible commands.
       </p>
 
       <nav class="toc" aria-label="Table of contents">
@@ -48,8 +48,8 @@
         <ol>
           <li><a href="#why-ci-oracle">Why One Green Laptop Is Not Enough</a></li>
           <li><a href="#wcp-coordination">Isolating Parallel Agents Before They Collide (<code>wcp</code>)</a></li>
-          <li><a href="#wcp-bugs">Four Real Bugs Caught in <code>wcp</code> (232 Tests)</a></li>
-          <li><a href="#luck-filter-bug">One Floating-Point &amp; Boundary Bug Caught in <code>luck-filter</code> (55 Tests)</a></li>
+          <li><a href="#wcp-bugs">Four Real Bugs Caught in <code>wcp</code> (232 Tests at <code>a3e20b8</code>)</a></li>
+          <li><a href="#luck-filter-bug">One Floating-Point &amp; Boundary Bug Caught in <code>luck-filter</code> (55 Self-Checks at <code>3180f16</code>)</a></li>
           <li><a href="#summary-matrix">Bug Matrix &amp; Non-Coder CI Workflow</a></li>
           <li><a href="#reproduce">Reproduce</a></li>
           <li><a href="#limits">Scope &amp; Honest Limits</a></li>
@@ -80,10 +80,10 @@
         <li><strong>Hash-bound submissions and fresh-candidate verification:</strong> <code>wcp task submit</code> records before/after SHA-256 hashes, and <code>wcp task verify</code> re-runs the repository's declared check command against a fresh candidate built from current canonical before publishing atomically.</li>
       </ul>
       <p>
-        The same discipline applies to developing <code>wcp</code> itself: all 232 unit and integration tests live in <code>tests/</code> (covering database fencing, descriptor-relative safe file writes, git worktree lifecycle, hook execution, and multi-task runner loops) and run on every push in <a href="https://github.com/KilianTheMagnificent/wcp/blob/main/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a>.
+        The same discipline applies to developing <code>wcp</code> itself: all 236 unit and integration tests (232 at the November 18 snapshot) live in <code>tests/</code> (covering database fencing, descriptor-relative safe file writes, git worktree lifecycle, hook execution, and multi-task runner loops) and run on every push in <a href="https://github.com/KilianTheMagnificent/wcp/blob/main/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a>.
       </p>
 
-      <h2 id="wcp-bugs">3. Four Real Bugs Caught in <code>wcp</code> (232 Tests)</h2>
+      <h2 id="wcp-bugs">3. Four Real Bugs Caught in <code>wcp</code> (232 Tests at <code>a3e20b8</code>)</h2>
       <p>
         After tagging the initial public release of <code>wcp</code> (<a href="https://github.com/KilianTheMagnificent/wcp/commit/7a520f7fe71d4ce92eb89ebd6243772169ea06dd"><code>7a520f7</code></a>), running the 232-test suite across local Python 3.14 and Ubuntu GitHub Actions CI (Python 3.11–3.13) surfaced four distinct bugs in sequence. Each became its own minimal, verifiable commit:
       </p>
@@ -178,9 +178,9 @@
         With that fix in place, all 232 tests passed cleanly across Python 3.11, 3.12, and 3.13 on Ubuntu CI as well as locally.
       </p>
 
-      <h2 id="luck-filter-bug">4. One Floating-Point &amp; Boundary Bug Caught in <code>luck-filter</code> (55 Tests)</h2>
+      <h2 id="luck-filter-bug">4. One Floating-Point &amp; Boundary Bug Caught in <code>luck-filter</code> (55 Self-Checks at <code>3180f16</code>)</h2>
       <p>
-        The exact same CI-as-oracle pattern caught a subtle numerical bug the same evening in <a href="https://github.com/KilianTheMagnificent/luck-filter"><code>luck-filter</code></a> (v1.0.0, a 55-test stdlib-only Python toolkit for multiple-testing and backtest-overfitting checks, paired with the offline interactive companion at <a href="https://kilianthemagnificent.github.io/luck-filter/"><code>kilianthemagnificent.github.io/luck-filter/</code></a>).
+        The exact same CI-as-oracle pattern caught a subtle numerical bug the same evening in <a href="https://github.com/KilianTheMagnificent/luck-filter"><code>luck-filter</code></a> (v1.0.0, a 55-check stdlib-only Python toolkit at commit <code>3180f16</code>—now 58 self-checks on <code>main</code>—paired with the offline interactive companion at <a href="https://kilianthemagnificent.github.io/luck-filter/"><code>kilianthemagnificent.github.io/luck-filter/</code></a>).
       </p>
       <p>
         After updating the Ubuntu CI matrix to Python 3.11–3.13 (<a href="https://github.com/KilianTheMagnificent/luck-filter/commit/4ba26d14fab38e84afae268724518d7783126a76"><code>4ba26d1</code></a>), all 55 tests had already passed locally on macOS—yet Ubuntu Linux CI failed on line 541 of <a href="https://github.com/KilianTheMagnificent/luck-filter/blob/3180f161174b3a835726067d5b041df694ceddc3/test_luckfilter.py#L538-L543"><code>test_luckfilter.py</code></a>:
@@ -278,12 +278,12 @@ def _():
       <p>
         Both repositories use only the Python 3.9+ standard library and require no packages or network access once cloned:
       </p>
-<pre><code># 1. Reproduce wcp (232 unit &amp; integration tests)
+<pre><code># 1. Reproduce wcp (236 unit &amp; integration tests on main)
 git clone https://github.com/KilianTheMagnificent/wcp.git &amp;&amp; cd wcp
 ./bin/wcp --json version
 python3 -W default -m unittest discover -s tests -v
 
-# 2. Reproduce luck-filter (55 self-checks + built-in demo)
+# 2. Reproduce luck-filter (58 self-checks + built-in demo on main)
 git clone https://github.com/KilianTheMagnificent/luck-filter.git &amp;&amp; cd luck-filter
 python3 -B test_luckfilter.py
 python3 -B luckfilter.py --demo</code></pre>
